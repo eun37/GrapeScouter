@@ -15,6 +15,7 @@ export default async function handler(req, res) {
   } catch (err) {
     // Nexon 은 존재하지 않는 캐릭터명에 400 을 돌려준다.
     const notFound = err instanceof NexonError && err.status === 400;
+    if (!notFound) console.error('[api/character]', err);
     return res.status(notFound ? 404 : 502).json({ error: notFound ? 'not_found' : 'upstream_error' });
   }
 }

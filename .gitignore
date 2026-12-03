@@ -1,2 +1,10 @@
 node_modules
 dist
+
+# 환경변수 파일은 절대 커밋하지 않는다 (.env.example 만 예외)
+.env
+.env.*
+!.env.example
+
+# Vercel CLI
+.vercel

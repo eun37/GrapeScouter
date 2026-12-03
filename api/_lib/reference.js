@@ -18,20 +18,26 @@ export async function getReferencePowers() {
     stale.map(async (row) => {
       // 잠금: updated_at 을 먼저 갱신한다. 여전히 오래된 행만 갱신되므로,
       // 동시에 들어온 요청 중 하나만 성공하고 나머지는 Nexon 을 호출하지 않는다.
-      const { data: locked } = await db
+      const { data: locked, error: lockError } = await db
         .from('reference_power')
         .update({ updated_at: new Date().toISOString() })
         .eq('key', row.key)
         .lt('updated_at', cutoff)
         .select('key');
+      if (lockError) {
+        console.error('[reference] lock failed:', row.key, lockError);
+        return;
+      }
       if (!locked?.length) return;
 
       try {
         const power = await fetchCombatPower(row.ocid);
-        await db.from('reference_power').update({ power }).eq('key', row.key);
+        const { error: saveError } = await db.from('reference_power').update({ power }).eq('key', row.key);
+        if (saveError) throw saveError;
         row.power = power;
-      } catch {
+      } catch (err) {
         // Nexon 장애 시 이전 값을 그대로 쓴다. (updated_at 이 갱신됐으므로 다음 시도는 TTL 뒤)
+        console.error('[reference] refresh failed:', row.key, err);
       }
     }),
   );

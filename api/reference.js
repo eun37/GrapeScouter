@@ -6,7 +6,8 @@ export default async function handler(req, res) {
     const powers = await getReferencePowers();
     res.setHeader('Cache-Control', 'public, s-maxage=30');
     return res.status(200).json(powers);
-  } catch {
+  } catch (err) {
+    console.error('[api/reference]', err);
     return res.status(502).json({ error: 'db_error' });
   }
 }

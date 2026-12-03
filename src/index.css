@@ -412,6 +412,7 @@ article h2 {
 .converter {
   display: grid;
   gap: 0.6rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 label {
@@ -477,7 +478,7 @@ input:focus {
   border-radius: 18px;
   display: flex;
   gap: 1.1rem;
-  min-height: 7.5rem;
+  min-height: calc(7rem + 2.5rem);
   padding: 1.25rem;
 }
 
@@ -485,9 +486,9 @@ input:focus {
   background: rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   flex: none;
-  height: 4.75rem;
+  height: 7rem;
   object-fit: contain;
-  width: 4.75rem;
+  width: 7rem;
 }
 
 .readout {
@@ -497,11 +498,11 @@ input:focus {
 
 .ratio {
   color: var(--accent);
-  font: 400 2.75rem/1.15 var(--brand);
+  font: 400 1.9rem/1.2 var(--brand);
 }
 
 .ratio small {
-  font-size: 1.1rem;
+  font-size: 1rem;
   margin-left: 0.4rem;
 }
 
@@ -534,6 +535,16 @@ input:focus {
 
   article {
     padding: 1.5rem 1.15rem 1.25rem;
+  }
+
+  .result {
+    gap: 0.9rem;
+    min-height: calc(6rem + 2.5rem);
+  }
+
+  .result img {
+    height: 6rem;
+    width: 6rem;
   }
 
   .close {

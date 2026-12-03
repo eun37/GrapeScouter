@@ -11,6 +11,10 @@ create table if not exists public.reference_power (
 -- 접근은 서버(Vercel Function)에서 service_role 키로만 합니다.
 alter table public.reference_power enable row level security;
 
+-- 서버(service_role)에만 권한을 준다. Supabase 프로젝트 생성 시
+-- "Grant API access to new tables automatically"를 꺼도 동작하도록 명시적으로 부여.
+grant select, update on public.reference_power to service_role;
+
 -- updated_at 을 'epoch' 으로 넣어서 첫 요청 때 바로 갱신되게 한다.
 insert into public.reference_power (key, ocid, updated_at) values
   ('podo', 'c5bc6048ce6b33728fce893890bc431defe8d04e6d233bd35cf2fabdeb93fb0d', 'epoch'),
