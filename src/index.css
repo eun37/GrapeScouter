@@ -478,7 +478,7 @@ input:focus {
   border-radius: 18px;
   display: flex;
   gap: 1.1rem;
-  min-height: calc(7rem + 2.5rem);
+  min-height: calc(9.5rem + 2.5rem);
   padding: 1.25rem;
 }
 
@@ -486,9 +486,9 @@ input:focus {
   background: rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   flex: none;
-  height: 7rem;
+  height: 9.5rem;
   object-fit: contain;
-  width: 7rem;
+  width: 9.5rem;
 }
 
 .readout {
@@ -539,12 +539,12 @@ input:focus {
 
   .result {
     gap: 0.9rem;
-    min-height: calc(6rem + 2.5rem);
+    min-height: calc(7.5rem + 2.5rem);
   }
 
   .result img {
-    height: 6rem;
-    width: 6rem;
+    height: 7.5rem;
+    width: 7.5rem;
   }
 
   .close {
