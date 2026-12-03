@@ -511,9 +511,9 @@ input:focus {
   font: 400 1.9rem/1.2 var(--brand);
 }
 
-/* 콩 환산기의 환산 수치는 주황색 */
-.converter.bean .ratio {
-  color: #ff9f43;
+/* 콩 환산기는 포인트 색을 주황으로 (환산 수치, 확인 버튼, 입력창 포커스) */
+.converter.bean {
+  --accent: #ff9f43;
 }
 
 .ratio small {

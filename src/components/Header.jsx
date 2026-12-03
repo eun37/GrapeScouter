@@ -26,11 +26,7 @@ export default function Header({ hidden, pages, reference, onOpen }) {
         {notes.title}
       </button>
       <div className="notes">
-        <p>API 일일 호출량을 초과할 경우 작동하지 않을 수 있습니다.</p>
-        <p>2023/12/21 이후 접속 기록이 없는 캐릭터는 이용이 불가능합니다.</p>
-        <p>
-          현재 데이터 기준일은 <span className="live">실시간</span> 입니다.
-        </p>
+        <p>API 점검 시간엔 작동하지 않을 수 있습니다.</p>
       </div>
     </header>
   );
