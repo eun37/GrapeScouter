@@ -74,7 +74,11 @@ export default function Converter({ id, unit, referenceKey, aliases = {} }) {
           <p className="msg">{result.text}</p>
         ) : (
           <>
-            {image && <img src={image} alt="캐릭터 이미지" />}
+            {image && (
+              <div className="avatar">
+                <img src={image} alt="캐릭터 이미지" />
+              </div>
+            )}
             <div className="readout">
               <span className="ratio">
                 {ok ? result.ratio.toFixed(1) : '-'}

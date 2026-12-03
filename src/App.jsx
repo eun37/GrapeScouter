@@ -8,7 +8,7 @@ import useArticleNav from './hooks/useArticleNav';
 import { formatKorean, getReferencePowers } from './api';
 
 const PAGES = [
-  { id: 'intro', title: '업데이트 로그', content: <PatchNotes /> },
+  { id: 'intro', title: '패치 내역', content: <PatchNotes /> },
   {
     id: 'podo',
     title: '포도 환산기',

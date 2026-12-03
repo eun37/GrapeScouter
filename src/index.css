@@ -482,13 +482,23 @@ input:focus {
   padding: 1.25rem;
 }
 
-.result img {
+/* 캐릭터 이미지는 투명 여백이 커서 박스 안에서 확대해 보여준다 */
+.avatar {
+  --zoom: 1.8;
   background: rgba(255, 255, 255, 0.06);
   border-radius: 12px;
   flex: none;
   height: 9.5rem;
-  object-fit: contain;
+  overflow: hidden;
   width: 9.5rem;
+}
+
+.avatar img {
+  display: block;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(var(--zoom));
+  width: 100%;
 }
 
 .readout {
@@ -542,7 +552,7 @@ input:focus {
     min-height: calc(7.5rem + 2.5rem);
   }
 
-  .result img {
+  .avatar {
     height: 7.5rem;
     width: 7.5rem;
   }
