@@ -511,6 +511,11 @@ input:focus {
   font: 400 1.9rem/1.2 var(--brand);
 }
 
+/* 콩 환산기의 환산 수치는 주황색 */
+.converter.bean .ratio {
+  color: #ff9f43;
+}
+
 .ratio small {
   font-size: 1rem;
   margin-left: 0.4rem;
